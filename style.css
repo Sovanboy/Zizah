@@ -1,0 +1,206 @@
+/* RESET */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Comic Sans MS', cursive;
+
+  /* BACKGROUND ANIMATED */
+  background: linear-gradient(
+    -45deg,
+    #ffd6e8,
+    #ffe6f2,
+    #fce1ff,
+    #ffd1dc
+  );
+  background-size: 400% 400%;
+  animation: bgMove 12s ease infinite;
+
+  overflow-x: hidden;   /* penting */
+}
+
+/* BOKEH BLUR */
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.6;
+  z-index: -1;
+}
+
+body::before {
+  background: #ff9acb;
+  top: -100px;
+  left: -100px;
+}
+
+body::after {
+  background: #caa4ff;
+  bottom: -120px;
+  right: -120px;
+}
+
+/* PAGE (INI YANG FIX UTAMA) */
+.page {
+  display: none;
+  min-height: 100vh;      /* JANGAN height */
+  padding: 40px 20px;
+  text-align: center;
+  animation: pageIn 0.9s ease;
+
+  overflow-y: auto;       /* BOLEH SCROLL */
+}
+
+/* AKTIF */
+.page.active {
+  display: block;
+}
+
+/* TEXT */
+h1, h2 {
+  color: #ff4d88;
+}
+
+.glow {
+  animation: glow 2s infinite alternate;
+}
+
+p {
+  color: #ff6fae;
+  font-size: 18px;
+  line-height: 1.8;
+  max-width: 720px;
+  margin: 20px auto;
+  white-space: pre-line; /* PENTING biar enter di JS terbaca */
+}
+
+/* INPUT */
+input {
+  padding: 12px;
+  border-radius: 25px;
+  border: none;
+  width: 240px;
+  font-size: 16px;
+  text-align: center;
+  outline: none;
+  box-shadow: 0 0 10px rgba(255, 154, 203, 0.5);
+}
+
+/* BUTTON */
+button {
+  padding: 14px 28px;
+  border-radius: 30px;
+  border: none;
+  font-size: 16px;
+  cursor: pointer;
+  background: linear-gradient(135deg, #ff6fae, #ff4d88);
+  color: white;
+  margin: 12px;
+  transition: all 0.3s ease;
+  box-shadow: 0 8px 20px rgba(255, 105, 180, 0.4);
+}
+
+button:active {
+  transform: scale(0.95);
+}
+
+button:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 25px #ff9acb;
+}
+
+/* BUTTON GROUP */
+.buttons {
+  position: relative;
+  height: 220px;
+}
+
+.yes {
+  background: linear-gradient(135deg, #ff4d88, #ff85b3);
+}
+
+.no {
+  background: linear-gradient(135deg, #ffb6d5, #ffcce3);
+  position: absolute;
+}
+
+/* PHOTO */
+.photo {
+  width: 260px;
+  border-radius: 22px;
+  margin: 20px auto;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+  animation: float 3s ease-in-out infinite;
+}
+
+/* TEXT AKHIR */
+.wish {
+  font-size: 17px;
+  padding: 0 15px;
+}
+
+/* FLOATING HEARTS */
+.hearts span {
+  position: fixed;
+  bottom: -30px;
+  font-size: 20px;
+  animation: rise linear infinite;
+  pointer-events: none;
+}
+
+/* ANIMATIONS */
+@keyframes bgMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes pageIn {
+  from {
+    opacity: 0;
+    transform: translateY(40px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes glow {
+  from {
+    text-shadow: 0 0 5px #ff9acb;
+  }
+  to {
+    text-shadow: 0 0 25px #ff4d88;
+  }
+}
+
+@keyframes float {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-14px); }
+  100% { transform: translateY(0); }
+}
+
+@keyframes rise {
+  to {
+    transform: translateY(-120vh);
+    opacity: 0;
+  }
+}
+
+/* RESPONSIVE HP */
+@media (max-width: 600px) {
+  p {
+    font-size: 16px;
+  }
+
+  .photo {
+    width: 220px;
+  }
+}

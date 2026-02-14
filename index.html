@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>💘 Valentine Untuk Kamu 💘</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- BACKGROUND ANIMATION -->
+<div class="hearts"></div>
+
+<audio id="music" src="music.mp3" loop></audio>
+
+<section id="page1" class="page active">
+  <h1 class="glow">💘 Halo sayang 💘</h1>
+  <p>Tulis nama kamu dulu yaa, muhehe 😳</p>
+  <input type="text" id="nameInput" placeholder="Nama kamu...">
+  <button onclick="toPage2()">💗 Mulai 💗</button>
+</section>
+
+<section id="page2" class="page">
+  <h1 class="glow">💝 Happy Valentine 💝</h1>
+  <p id="valentineText"></p>
+  <button onclick="toPage3()">💞 Lanjut 💞</button>
+</section>
+
+<section id="page3" class="page">
+  <h2 class="glow">💌 Aku Mau Tanya 💌</h2>
+  <p>kamu sayang aku gak? 🥺💖</p>
+
+  <div class="buttons">
+    <button class="yes" onclick="yesLove()">💖 Iya Sayang 💖</button>
+    <button class="no" id="noBtn">🙈 Enggak</button>
+  </div>
+
+  <small>(awas aja bilang enggak 😆)</small>
+</section>
+
+<section id="page4" class="page">
+  <h2 class="glow">📸 MBG (MY Bini Gw) 📸</h2>
+  <img src="foto.jpg" class="photo">
+  <p class="wish">
+    entah siapapun yang akan menememanimu 
+    aku hanya berharap semoga kamu mendapatkan yang terbaik,  
+    dan menjadi salah satu wanita yang terbaik.
+    dan semoga kamu mendapatkan apa yang kamu mau.  
+    waktu akan tetap berjalan meskipun tidak sesuai
+    dengan apa yang kita inginkan.
+    kelak kamu akan mendapatkan seseorang  
+    yang sangat mencintaimu, entah itu
+    Hari ini, besok, dan selamanya 💕
+  </p>
+</section>
+
+<script src="script.js"></script>
+</body>
+</html>
